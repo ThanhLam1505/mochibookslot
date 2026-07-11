@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book slot chơi game cùng Mochi</title>
+    <link rel="stylesheet" href="/styles.css?v=20260711-3" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-card" aria-label="Book slot Mochi">
+        <div class="hero-copy">
+          <p class="eyebrow">Mochi live slot</p>
+          <h1>Book slot chơi game cùng Mochi</h1>
+          <p>Chọn gói, quét QR chuyển khoản, tải bill và gửi thông tin để Mochi xác nhận lịch.</p>
+        </div>
+        <div class="character-frame" aria-label="Mochi VTuber">
+          <div class="live-chip">
+            <span></span>
+            Mochi live
+          </div>
+          <img src="/assets/vtuber-mochi-cutout.png" alt="Mochi VTuber" />
+        </div>
+      </section>
+
+      <section class="booking-panel" aria-label="Form book slot">
+        <form id="bookingForm" novalidate>
+          <section class="schedule-card" aria-label="Chọn ngày và thời gian book">
+            <div class="schedule-heading">
+              <div>
+                <span class="section-kicker">Lịch book</span>
+                <h2>Chọn ngày và khung giờ</h2>
+              </div>
+              <input id="bookingDate" name="bookingDate" type="hidden" required />
+            </div>
+
+            <div class="schedule-picker">
+              <div id="dateStrip" class="date-strip" aria-label="Chọn ngày book"></div>
+              <div id="timeSlotGrid" class="time-slot-grid" aria-label="Tick từng khung giờ"></div>
+            </div>
+
+            <div class="schedule-summary">
+              <span id="selectedTimeText">Chọn ngày và tick khung giờ</span>
+              <strong id="priceEstimateText">0 VND</strong>
+            </div>
+
+            <div class="price-card">
+              <div class="price-table">
+                <div>
+                  <span>1 giờ</span>
+                  <strong>30k VND</strong>
+                </div>
+                <div>
+                  <span>Book team</span>
+                  <strong>60k VND / giờ</strong>
+                </div>
+              </div>
+              <div class="mode-toggle" role="radiogroup" aria-label="Chọn bảng giá">
+                <label>
+                  <input type="radio" name="bookingMode" value="solo" checked />
+                  <span>1 người</span>
+                </label>
+                <label>
+                  <input type="radio" name="bookingMode" value="team" />
+                  <span>Team</span>
+                </label>
+              </div>
+            </div>
+
+            <input type="hidden" id="startTime" name="startTime" />
+            <input type="hidden" id="endTime" name="endTime" />
+            <input type="hidden" id="preferredTime" name="preferredTime" />
+            <input type="hidden" id="priceEstimate" name="priceEstimate" />
+          </section>
+
+          <div class="payment-section">
+            <div class="payment-copy">
+              <span class="section-kicker">Thanh toán</span>
+              <h2>Quét QR chuyển khoản</h2>
+              <p>Chuyển khoản xong hãy chụp bill và tải ảnh bill ở cuối form.</p>
+            </div>
+            <div class="qr-frame">
+              <img src="/assets/qr-vtuber-clean.png" alt="Mã QR chuyển khoản" />
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <label>
+              <span>Họ tên</span>
+              <input name="customerName" autocomplete="name" placeholder="Tên của bạn" required />
+            </label>
+
+            <label>
+              <span>Email</span>
+              <input name="email" type="email" autocomplete="email" placeholder="email@example.com" required />
+            </label>
+
+            <label>
+              <span>ID TikTok</span>
+              <input name="tiktokId" placeholder="@tiktok_id" required />
+            </label>
+
+            <label>
+              <span>Game muốn chơi</span>
+              <input name="gameName" placeholder="Liên Quân, Valorant, PUBG..." required />
+            </label>
+
+              <label>
+                <span>ID trong game</span>
+                <input name="gameUid" placeholder="UID, nickname hoặc server" />
+              </label>
+            </div>
+
+          <label class="wide-field">
+            <span>Kênh liên hệ thêm</span>
+            <input name="contact" placeholder="Zalo, Discord hoặc số điện thoại nếu muốn" />
+          </label>
+
+          <label class="wide-field">
+            <span>Ghi chú</span>
+            <textarea name="note" rows="4" placeholder="Nội dung muốn chơi, rank hiện tại, yêu cầu riêng..."></textarea>
+          </label>
+
+          <label class="upload-box" for="bill">
+            <input id="bill" name="bill" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required />
+            <span class="upload-icon">+</span>
+            <span class="upload-title">Tải ảnh bill chuyển khoản</span>
+            <span id="uploadHint" class="upload-hint">Bắt buộc, hỗ trợ JPG, PNG, WEBP, GIF</span>
+          </label>
+
+          <div id="messageBox" class="message-box" role="status" aria-live="polite"></div>
+
+          <button id="submitButton" class="submit-button" type="submit">
+            <span>Gửi booking</span>
+            <span class="button-arrow">→</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <script src="/app.js?v=20260711-3" type="module"></script>
+  </body>
+</html>

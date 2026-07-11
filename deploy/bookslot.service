@@ -1,0 +1,16 @@
+[Unit]
+Description=Bookslot web service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/bookslot-web/backend
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node /opt/bookslot-web/backend/server.js
+Restart=always
+RestartSec=5
+User=www-data
+Group=www-data
+
+[Install]
+WantedBy=multi-user.target
